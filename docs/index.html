@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Кінотека — AJAX (демо для GitHub Pages)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+    <h1>Кінотека</h1>
+    <p class="demo-note">Демо-версія для GitHub Pages: GitHub не виконує PHP і не має MySQL, тому замість
+        <code>api_list.php</code> дані беруться зі статичного <code>movies.json</code>, а «додавання» виконується в пам'яті
+        браузера (після перезавантаження зникає). Справжній PHP-код лабораторної — у файлах
+        <code>api_list.php</code>, <code>api_add.php</code>, <code>index.php</code>, <code>script.js</code> у корені репозиторію.</p>
+
+    <input id="search" type="search" placeholder="Пошук за назвою фільму…" autocomplete="off" maxlength="100">
+    <p id="summary" class="summary"></p>
+    <p id="message" class="message" hidden></p>
+
+    <section id="results" aria-live="polite"></section>
+
+    <h2>Додати фільм</h2>
+    <form id="add-form">
+        <input name="title" placeholder="Назва" required maxlength="255">
+        <input name="director" placeholder="Режисер" required maxlength="255">
+        <input name="year" type="number" placeholder="Рік" required min="1888" max="2100">
+        <input name="genre" placeholder="Жанр" required maxlength="100">
+        <input name="rating" type="number" step="0.1" min="1" max="10" placeholder="Рейтинг 1–10" required>
+        <button type="submit">Додати</button>
+    </form>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
